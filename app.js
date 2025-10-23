@@ -2,6 +2,10 @@ var display = document.getElementById("display");
 
 
 function press(val){
+
+    if(display.value === "Error"){
+        display.value = "";
+    }
     display.value += val;
 }
 
@@ -40,8 +44,9 @@ function calculate(){
         }
     }
     
-    if(errorFound){
+    if(errorFound === true){
         display.value = "Error";
+        
     }else{
         display.value = eval(text)
     }
